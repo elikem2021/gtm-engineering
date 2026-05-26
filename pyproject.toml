@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fossa-gtm"
+version = "0.4.1"
+description = "GTM engineering toolkit: AI-driven automations for revenue, marketing, sales, and customer success — designed around open source compliance and SBOM workflows."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Elikem Agbodovie", email = "elikemagbodovie@gmail.com" }]
+keywords = [
+  "gtm",
+  "revops",
+  "sales-engineering",
+  "marketing-automation",
+  "abm",
+  "sbom",
+  "open-source-compliance",
+  "forecasting",
+  "llm",
+  "ai-agents",
+  "salesforce",
+  "hubspot",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business",
+]
+dependencies = [
+  "httpx>=0.27.0",
+  "pydantic>=2.6.0",
+  "python-dotenv>=1.0.0",
+  "rich>=13.7.0",
+  "tenacity>=8.2.3",
+  "PyYAML>=6.0.1",
+  "Jinja2>=3.1.3",
+]
+
+[project.optional-dependencies]
+salesforce = ["simple-salesforce>=1.12.5"]
+forecasting = ["pandas>=2.2.0", "numpy>=1.26.0", "scikit-learn>=1.4.0"]
+slides = ["python-pptx>=0.6.23"]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0", "ruff>=0.4.0", "mypy>=1.9.0"]
+
+[project.urls]
+Homepage = "https://github.com/elikem2021/fossa-gtm-engineering"
+Issues = "https://github.com/elikem2021/fossa-gtm-engineering/issues"
+
+[project.scripts]
+fossa-gtm = "fossa_gtm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
