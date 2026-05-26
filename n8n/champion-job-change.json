@@ -1,0 +1,70 @@
+{
+  "name": "Champion job change → Salesforce task",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "champion-change",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook",
+      "name": "LinkedIn change webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 320],
+      "webhookId": "champion-change"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.apollo.io/v1/organizations/enrich?domain={{$json[\"company_domain\"]}}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [{ "name": "X-Api-Key", "value": "={{$env.APOLLO_API_KEY}}" }] }
+      },
+      "id": "apollo-org",
+      "name": "Apollo org enrich",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "additionalFields": {
+          "Subject": "=Champion change — {{$json[\"contact_name\"]}} → {{$json[\"new_title\"]}} @ {{$json[\"new_company\"]}}",
+          "ActivityDate": "={{$now.plus({days: 1}).toFormat('yyyy-MM-dd')}}",
+          "Priority": "High",
+          "Description": "=The original champion on this closed-lost deal just changed roles. Run automations/09-closed-lost-revival/monitor.py with this trigger and review the draft before sending. Source: LinkedIn change webhook."
+        }
+      },
+      "id": "sf-task",
+      "name": "Salesforce task",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [680, 320],
+      "credentials": { "salesforceOAuth2Api": { "id": "3", "name": "Salesforce" } }
+    },
+    {
+      "parameters": {
+        "channel": "#deal-alerts",
+        "text": "=Champion change detected — *{{$json[\"contact_name\"]}}* now at *{{$json[\"new_company\"]}}*. Task created on closed-lost deal. <@AE_handle>"
+      },
+      "id": "slack",
+      "name": "Slack alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [900, 320],
+      "credentials": { "slackApi": { "id": "2", "name": "Slack" } }
+    }
+  ],
+  "connections": {
+    "LinkedIn change webhook": { "main": [[{ "node": "Apollo org enrich", "type": "main", "index": 0 }]] },
+    "Apollo org enrich": { "main": [[{ "node": "Salesforce task", "type": "main", "index": 0 }]] },
+    "Salesforce task": { "main": [[{ "node": "Slack alert", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "champion-change-v1",
+  "tags": ["closed-lost", "champion", "salesforce"]
+}

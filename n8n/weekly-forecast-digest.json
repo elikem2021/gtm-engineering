@@ -1,0 +1,58 @@
+{
+  "name": "Weekly forecast digest (Sunday 21:00 ET)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 21 * * 0" }
+          ]
+        }
+      },
+      "id": "cron",
+      "name": "Sundays 9pm ET",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 320]
+    },
+    {
+      "parameters": {
+        "command": "=cd /opt/gtm-engineering && python automations/05-forecasting-suite/weekly_tracker.py --csv data/pipeline_current.csv --previous data/pipeline_last_week.csv --out outputs/forecast_week.md"
+      },
+      "id": "tracker",
+      "name": "Run weekly tracker",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "command": "=cd /opt/gtm-engineering && python automations/05-forecasting-suite/renewal_risk_model.py score --features data/renewal_features.csv --model-path models/renewal_risk.pkl --out outputs/renewal_risk.csv"
+      },
+      "id": "risk-score",
+      "name": "Score renewal risk",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [680, 320]
+    },
+    {
+      "parameters": {
+        "command": "=cd /opt/gtm-engineering && python automations/05-forecasting-suite/slack_digest.py --forecast outputs/forecast_week.md --risk outputs/renewal_risk.csv"
+      },
+      "id": "digest",
+      "name": "Post Slack digest",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [900, 320]
+    }
+  ],
+  "connections": {
+    "Sundays 9pm ET":     { "main": [[{ "node": "Run weekly tracker", "type": "main", "index": 0 }]] },
+    "Run weekly tracker": { "main": [[{ "node": "Score renewal risk", "type": "main", "index": 0 }]] },
+    "Score renewal risk": { "main": [[{ "node": "Post Slack digest", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "forecast-digest-v1",
+  "tags": ["forecasting", "revenue", "weekly"]
+}
