@@ -1,0 +1,23 @@
+account_name: Northwind Health
+industry: Healthcare / HealthTech
+csm_owner: J. Park
+quarter: Q2 FY26
+arr: 240000
+renewal_date: 2026-09-30
+health_score: 78
+product_usage:
+  weekly_scans: 142
+  policy_violations_caught: 31
+  sbom_exports_last_90d: 18
+  active_engineers: 64
+support_summary: |
+  Three tickets in Q2 — one P2 on Cargo dependency parsing (resolved in 36h),
+  two how-to questions on policy YAML. CSAT 4.6/5.
+expansion_signals:
+  - Acquired Riverbend Diagnostics (Apr) — new repos to onboard
+  - Hired first OSPO lead — policy maturity ramping
+  - Asked about premarket FDA SBOM workflow for medical device sub
+risks:
+  - Champion (Director of AppSec) interviewing externally
+  - 18 of 142 weekly scans returning policy violations — alert fatigue forming
+  - CFO scrutiny on FY27 software budget
