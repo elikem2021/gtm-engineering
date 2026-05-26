@@ -1,0 +1,24 @@
+# FOSSA config. License compliance + vulnerability scanning for this repo.
+# Docs: https://docs.fossa.com/docs/yaml-options
+version: 3
+
+server: https://app.fossa.com
+project:
+  id: github.com/elikem2021/fossa-gtm-engineering
+  name: fossa-gtm-engineering
+  team: GTM Engineering
+  policy: Standard Bundle
+
+analyze:
+  modules:
+    - name: fossa-gtm
+      type: pip
+      target: pyproject.toml
+      path: .
+
+# Ignore generated/output artifacts.
+paths:
+  exclude:
+    - outputs/
+    - examples/
+    - tests/fixtures/
