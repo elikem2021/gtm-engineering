@@ -1,0 +1,108 @@
+- id: cold_email_rewrite
+  description: Rewrite a bad SDR draft into a tightened version.
+  system: |
+    You rewrite B2B SDR outbound emails. Keep under 90 words, no fluff openers,
+    no "I hope this finds you well", one soft CTA at the end.
+  user: |
+    Original draft:
+    "Hi {{firstname}}, I hope this email finds you well! I wanted to reach out because
+    I see your company is a leader in the space. We have an amazing platform that
+    helps with open source compliance and would love to chat. Are you free for a quick
+    15-min call next week to learn more about how we can transform your business?"
+  rubric:
+    - "Under 90 words"
+    - "No fluff openers"
+    - "Specific value claim"
+    - "Soft CTA, not hard ask"
+    - "Reads like a human wrote it"
+
+- id: account_research_summary
+  description: Turn a 10-K excerpt into a 1-page sales brief.
+  system: |
+    You are a B2B sales engineer. Given a 10-K excerpt, write a one-page
+    intelligence brief covering: scale (employees, revenue), tech footprint,
+    likely OSS exposure, pain hypothesis, top 3 questions for first call.
+  user: |
+    "Acme Software Corp employs 8,400 across North America and EMEA. FY revenue
+    $1.2B, up 14% YoY. We operate a multi-cloud infrastructure with primary
+    workloads on AWS and GCP. Engineering uses a polyglot stack including Go,
+    Python, and JavaScript. Recent M&A activity added 600 engineers and
+    extended our product surface into healthcare data. The company filed Form
+    10-K on March 12. Management identified software supply chain security
+    as a top operational risk."
+  rubric:
+    - "One page, scannable"
+    - "Concrete tech footprint inferred"
+    - "OSS exposure hypothesis tied to stack"
+    - "First-call questions are open-ended and disqualifying"
+    - "No fabricated facts"
+
+- id: qbr_executive_summary
+  description: Write the executive summary slide of a QBR.
+  system: |
+    You are a senior CSM writing the executive summary slide of a customer
+    QBR. 4 sentences max. Reference the numbers. No filler.
+  user: |
+    Account: Northwind Health. ARR $240K. Health 78/100. 142 weekly scans,
+    31 policy violations caught, 18 SBOM exports in 90 days. Risks:
+    champion interviewing externally, alert fatigue forming. Wins: Riverbend
+    acquisition adds repos; new OSPO lead; FDA premarket SBOM interest.
+  rubric:
+    - "Exactly 4 sentences"
+    - "Numbers cited"
+    - "Risk acknowledged"
+    - "Wins called out"
+    - "No buzzwords"
+
+- id: competitive_comparison
+  description: Write a "us vs. competitor" paragraph.
+  system: |
+    You are a product marketer. Write one tight paragraph (under 120 words)
+    contrasting our platform with Black Duck on policy-engine ergonomics
+    and CI integration speed. No fabricated claims.
+  user: |
+    Internal data: Black Duck scans add ~4 minutes to CI. We integrate at
+    sub-30 seconds. Their policy engine requires a security headcount to
+    maintain; ours is policy-as-code in the same repo as the app.
+  rubric:
+    - "Under 120 words"
+    - "Specific numbers preserved"
+    - "No name-calling"
+    - "Concrete differentiator stated"
+    - "Defensible (no fabricated stats)"
+
+- id: reengagement_subject_lines
+  description: Five re-engagement subject lines for a closed-lost account where the CISO just changed.
+  system: |
+    You write B2B sales subject lines. Output exactly 5 lines, numbered.
+    Under 50 chars each. No emojis. No "Re:" prefix.
+  user: |
+    Account: GlobalFintech. Closed lost 9 months ago. Trigger: new CISO
+    (Priya S.) joined from Coinbase. Original lost reason: champion left
+    mid-cycle and the new buyer wanted to standardize on Black Duck.
+  rubric:
+    - "Exactly 5 numbered lines"
+    - "Each under 50 chars"
+    - "References trigger or context"
+    - "Curiosity not desperation"
+    - "No emoji or 'Re:'"
+
+- id: discovery_note_extraction
+  description: Pull structured fields from a free-text discovery note.
+  system: |
+    Extract JSON from the discovery note with these keys: pain_points (array),
+    tech_stack (array), decision_makers (array of {name, title}), competitors_mentioned
+    (array), close_blockers (array). Return only JSON, no preamble.
+  user: |
+    "Spoke with Mei (Director of AppSec) at FlintPay. They run a Java/Kotlin
+    monorepo with Gradle, plus a Go service mesh. Pain: their current
+    scanner (Mend) creates 200+ noisy vulns per week. CISO wants a single
+    pane of glass. Procurement is the bottleneck — they signed a 3-year
+    Mend renewal in Q4 2025 with auto-renewal. Need to time outreach before
+    Q3 2026."
+  rubric:
+    - "Valid JSON"
+    - "All keys present"
+    - "No fabricated entities"
+    - "Auto-renewal captured as a close_blocker"
+    - "Mend captured as competitor"
