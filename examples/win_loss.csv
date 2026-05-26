@@ -1,0 +1,10 @@
+competitor,outcome,reason,deal_size,segment
+Black Duck,won,Their policy engine required a security team to maintain. Prospect wanted self-service for engineers.,180000,Enterprise
+Black Duck,won,Pricing tied to scan count became unworkable at their scale.,260000,Enterprise
+Black Duck,lost,Existing global agreement; procurement said no rip-and-replace.,140000,Enterprise
+Snyk,won,Needed deeper license intelligence for M&A due diligence — Snyk too vuln-focused.,95000,Mid-Market
+Snyk,lost,Already standardized on Snyk for vuln; expanded license module instead of switching.,75000,Mid-Market
+Sonatype,won,Their policy engine slowed CI by 4 minutes. We integrated below 30s.,310000,Enterprise
+Sonatype,lost,Customer was a Maven shop; Sonatype Nexus already deeply embedded.,200000,Enterprise
+Mend,won,Mend's noise on transitive vulns drowned out signal; AppSec team burned out.,120000,Mid-Market
+Mend,lost,Mend SaaS contract auto-renewed two weeks before our final round.,85000,Mid-Market
