@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OSS Compliance Tools — License Risk, SBOM Readiness, Cost Calculator</title>
+  <style>
+    :root { --fg: #0c0c10; --bg: #fafaf7; --accent: #1d4ed8; --muted: #6b7280; }
+    body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+           color: var(--fg); background: var(--bg); margin: 0; padding: 2rem 1.25rem; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+    .lede { color: var(--muted); margin: 0 0 2.5rem; }
+    .card { background: white; border: 1px solid #e5e7eb; border-radius: 12px;
+            padding: 1.5rem; margin-bottom: 1.25rem; }
+    .card h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0 0 1rem; }
+    .card a { display: inline-block; background: var(--accent); color: white;
+              text-decoration: none; padding: .5rem .9rem; border-radius: 8px; font-weight: 600; }
+    .card a:hover { background: #1e3a8a; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; text-align: center; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <h1>OSS compliance, scored.</h1>
+  <p class="lede">Three free tools that turn your team's posture into a number you can take to your board.</p>
+
+  <section class="card">
+    <h2>License Risk Quiz</h2>
+    <p>Six questions. A weighted grade and a one-page action plan tied to your weak areas. ~3 minutes.</p>
+    <a href="/static/quiz.html">Take the quiz →</a>
+  </section>
+
+  <section class="card">
+    <h2>SBOM Readiness Scorer</h2>
+    <p>Score your tooling against EO 14028, the EU Cyber Resilience Act, and FDA premarket. Find out which deals you can't credibly bid on yet.</p>
+    <a href="/static/sbom.html">Score readiness →</a>
+  </section>
+
+  <section class="card">
+    <h2>OSS Compliance Cost Calculator</h2>
+    <p>Estimate the annual cost of <em>not</em> having a platform — M&amp;A audit drag, incident response, license attribution labor. ~90 seconds.</p>
+    <a href="/static/cost.html">Run the numbers →</a>
+  </section>
+
+  <footer>Built as part of <a href="https://github.com/elikem2021/gtm-engineering" style="color: var(--accent)">gtm-engineering</a> — open source.</footer>
+</main>
+</body>
+</html>

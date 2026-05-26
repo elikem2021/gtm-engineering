@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>License Risk Quiz</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font: 16px/1.55 system-ui; max-width: 640px; margin: 2rem auto; padding: 0 1.25rem; color: #0c0c10; background: #fafaf7; }
+    h1 { letter-spacing: -.01em; }
+    .q { background: white; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem; margin: .85rem 0; }
+    .q label { font-weight: 600; }
+    .yn { margin-top: .5rem; }
+    input[type=email], input[type=text] { width: 100%; padding: .6rem .7rem; font-size: 1rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+    button { background: #1d4ed8; color: white; border: 0; padding: .7rem 1.1rem; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    #result { margin-top: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; white-space: pre-wrap; }
+    .grade { font-size: 2.5rem; font-weight: 800; letter-spacing: -.02em; }
+  </style>
+</head>
+<body>
+<h1>License Risk Quiz</h1>
+<p>Six questions, ~3 minutes. Your grade and a one-page action plan land in your inbox.</p>
+<form id="quiz">
+  <div class="q"><label>1. Do you track every open source dependency across all repos?</label>
+    <div class="yn"><label><input type="radio" name="tracks_oss" value="true"> Yes</label> &nbsp;
+                    <label><input type="radio" name="tracks_oss" value="false" checked> No</label></div></div>
+  <div class="q"><label>2. Do you have a written OSS license policy enforced at CI?</label>
+    <div class="yn"><label><input type="radio" name="license_policy" value="true"> Yes</label> &nbsp;
+                    <label><input type="radio" name="license_policy" value="false" checked> No</label></div></div>
+  <div class="q"><label>3. Do you generate SBOMs for every production artifact?</label>
+    <div class="yn"><label><input type="radio" name="sbom_today" value="true"> Yes</label> &nbsp;
+                    <label><input type="radio" name="sbom_today" value="false" checked> No</label></div></div>
+  <div class="q"><label>4. Do you review copyleft (GPL/AGPL) usage before shipping?</label>
+    <div class="yn"><label><input type="radio" name="copyleft_review" value="true"> Yes</label> &nbsp;
+                    <label><input type="radio" name="copyleft_review" value="false" checked> No</label></div></div>
+  <div class="q"><label>5. Have you been through an M&amp;A OSS audit in the last 24 months?</label>
+    <div class="yn"><label><input type="radio" name="ma_audited" value="true"> Yes</label> &nbsp;
+                    <label><input type="radio" name="ma_audited" value="false" checked> No</label></div></div>
+  <div class="q"><label>6. Could you produce an SBOM for a customer within 24h of a CVE?</label>
+    <div class="yn"><label><input type="radio" name="incident_response" value="true"> Yes</label> &nbsp;
+                    <label><input type="radio" name="incident_response" value="false" checked> No</label></div></div>
+
+  <div class="q">
+    <label>Work email</label>
+    <input type="email" name="email" required>
+    <label style="margin-top:.6rem;display:block">Name</label>
+    <input type="text" name="first_name" required>
+    <label style="margin-top:.6rem;display:block">Company</label>
+    <input type="text" name="company">
+  </div>
+  <button type="submit">Get my grade →</button>
+</form>
+
+<div id="result" hidden></div>
+
+<script>
+document.getElementById('quiz').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const lead = {
+    email: f.get('email'), first_name: f.get('first_name'), company: f.get('company'),
+  };
+  const answers = {};
+  for (const k of ['tracks_oss','license_policy','sbom_today','copyleft_review','ma_audited','incident_response']) {
+    answers[k] = f.get(k) === 'true';
+  }
+  const res = await fetch('/api/license-risk-quiz', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ lead, answers }),
+  });
+  const data = await res.json();
+  const out = document.getElementById('result');
+  out.hidden = false;
+  out.innerHTML = `<div class="grade">${data.grade}</div>
+                   <div>Score: ${data.score}/100</div>
+                   <hr>
+                   <div>${data.action_plan.replace(/\n/g,'<br>')}</div>`;
+});
+</script>
+</body>
+</html>
