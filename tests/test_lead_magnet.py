@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fossa_gtm.lead_magnets.interactive import LicenseRiskQuiz, QuizAnswer, SBOMReadinessScorer
+from gtm_engine.lead_magnets.interactive import LicenseRiskQuiz, QuizAnswer, SBOMReadinessScorer
 
 
 def test_perfect_score_is_A():

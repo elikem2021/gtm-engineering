@@ -15,7 +15,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from fossa_gtm.forecasting.pipeline_forecast import Forecaster, Opportunity
+from gtm_engine.forecasting.pipeline_forecast import Forecaster, Opportunity
 
 
 def _from_csv(path: str) -> list[Opportunity]:
@@ -43,7 +43,7 @@ def _from_csv(path: str) -> list[Opportunity]:
 
 
 def _from_salesforce(quarter: str) -> list[Opportunity]:
-    from fossa_gtm.crm.salesforce import SalesforceClient
+    from gtm_engine.crm.salesforce import SalesforceClient
     sf = SalesforceClient()
     rows = sf.open_pipeline(quarter)
     out = []

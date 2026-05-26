@@ -5,7 +5,7 @@ from __future__ import annotations
 from io import StringIO
 from pathlib import Path
 
-from fossa_gtm.events.lead_capture import (
+from gtm_engine.events.lead_capture import (
     EventLeadCapture,
     Registrant,
     score_registrant,

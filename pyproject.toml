@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fossa-gtm"
+name = "gtm-engine"
 version = "0.4.1"
 description = "GTM engineering toolkit: AI-driven automations for revenue, marketing, sales, and customer success — designed around open source compliance and SBOM workflows."
 readme = "README.md"
@@ -51,11 +51,11 @@ slides = ["python-pptx>=0.6.23"]
 dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0", "ruff>=0.4.0", "mypy>=1.9.0"]
 
 [project.urls]
-Homepage = "https://github.com/elikem2021/fossa-gtm-engineering"
-Issues = "https://github.com/elikem2021/fossa-gtm-engineering/issues"
+Homepage = "https://github.com/elikem2021/gtm-engineering"
+Issues = "https://github.com/elikem2021/gtm-engineering/issues"
 
 [project.scripts]
-fossa-gtm = "fossa_gtm.cli:main"
+gtm-engine = "gtm_engine.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

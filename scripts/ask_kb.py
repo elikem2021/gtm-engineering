@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from fossa_gtm.knowledge.searchable_kb import KnowledgeBase
+from gtm_engine.knowledge.searchable_kb import KnowledgeBase
 
 
 def main() -> int:

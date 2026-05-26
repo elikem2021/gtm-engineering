@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fossa_gtm.knowledge.searchable_kb import KnowledgeBase
+from gtm_engine.knowledge.searchable_kb import KnowledgeBase
 
 
 def test_ingest_and_search(tmp_path: Path):

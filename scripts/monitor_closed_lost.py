@@ -16,7 +16,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from fossa_gtm.reengagement.closed_lost import ClosedLostMonitor, ReengagementTrigger
+from gtm_engine.reengagement.closed_lost import ClosedLostMonitor, ReengagementTrigger
 
 
 def main() -> int:

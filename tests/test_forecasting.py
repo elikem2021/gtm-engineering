@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from fossa_gtm.forecasting.pipeline_forecast import Forecaster, Opportunity
+from gtm_engine.forecasting.pipeline_forecast import Forecaster, Opportunity
 
 
 def _opp(amount: float, stage: str) -> Opportunity:

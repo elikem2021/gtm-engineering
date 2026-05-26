@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from fossa_gtm.competitive.battlecard import BattlecardGenerator, load_win_loss
+from gtm_engine.competitive.battlecard import BattlecardGenerator, load_win_loss
 
 
 def main() -> int:

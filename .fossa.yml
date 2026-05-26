@@ -4,14 +4,14 @@ version: 3
 
 server: https://app.fossa.com
 project:
-  id: github.com/elikem2021/fossa-gtm-engineering
-  name: fossa-gtm-engineering
+  id: github.com/elikem2021/gtm-engineering
+  name: gtm-engineering
   team: GTM Engineering
   policy: Standard Bundle
 
 analyze:
   modules:
-    - name: fossa-gtm
+    - name: gtm-engine
       type: pip
       target: pyproject.toml
       path: .

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from fossa_gtm.qbr.deck_generator import QBRGenerator, QBRInputs
+from gtm_engine.qbr.deck_generator import QBRGenerator, QBRInputs
 
 
 def main() -> int:

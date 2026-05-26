@@ -11,8 +11,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from fossa_gtm.crm.hubspot import HubSpotClient
-from fossa_gtm.events.lead_capture import EventLeadCapture
+from gtm_engine.crm.hubspot import HubSpotClient
+from gtm_engine.events.lead_capture import EventLeadCapture
 
 
 def main() -> int:

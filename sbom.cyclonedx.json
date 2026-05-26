@@ -10,12 +10,12 @@
     ],
     "component": {
       "type": "application",
-      "bom-ref": "fossa-gtm@0.4.1",
-      "name": "fossa-gtm",
+      "bom-ref": "gtm-engine@0.4.1",
+      "name": "gtm-engine",
       "version": "0.4.1",
       "description": "GTM engineering toolkit: AI-driven automations for revenue, marketing, sales, and customer success.",
       "licenses": [{ "license": { "id": "MIT" } }],
-      "purl": "pkg:pypi/fossa-gtm@0.4.1"
+      "purl": "pkg:pypi/gtm-engine@0.4.1"
     }
   },
   "components": [

@@ -1,6 +1,6 @@
 # Battlecard: Black Duck
 
-> Sample output from `fossa-gtm battlecard --competitor "Black Duck"`.
+> Sample output from `gtm-engine battlecard --competitor "Black Duck"`.
 > Hand-trimmed for the README. Live runs include cited URLs.
 
 ## TL;DR — when we win, when we lose
