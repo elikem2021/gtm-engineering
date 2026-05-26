@@ -1,0 +1,32 @@
+[
+  {
+    "account_name": "GlobalFintech",
+    "deal_id": "006B100",
+    "trigger_type": "champion_job_change",
+    "trigger_detail": "Original champion (VP AppSec) moved to Stripe. New VP AppSec (Priya S.) joined from Coinbase.",
+    "original_lost_reason": "Champion left mid-cycle; new buyer wanted to standardize on Black Duck globally.",
+    "original_lost_date": "2025-09-12T00:00:00",
+    "original_champion": "Daniel Roth",
+    "new_champion_hint": "Priya Subramanian — VP AppSec",
+    "source_url": "https://linkedin.com/in/priya-subramanian"
+  },
+  {
+    "account_name": "Orsa Medtech",
+    "deal_id": "006B101",
+    "trigger_type": "regulatory_change",
+    "trigger_detail": "EU CRA enforcement begins 2026-12-11 — Orsa exposed under medical device exemption removal.",
+    "original_lost_reason": "Said SBOM was not yet a procurement requirement for them.",
+    "original_lost_date": "2025-11-04T00:00:00",
+    "original_champion": "Luca Ferrari",
+    "source_url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"
+  },
+  {
+    "account_name": "Northgrid Energy",
+    "deal_id": "006B102",
+    "trigger_type": "security_incident",
+    "trigger_detail": "CVE-2026-13947 (critical) disclosed in libxml2 — Northgrid public repos depend on affected versions.",
+    "original_lost_reason": "Said internal tool was sufficient.",
+    "original_lost_date": "2025-08-22T00:00:00",
+    "original_champion": "Samira Hossain"
+  }
+]
