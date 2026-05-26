@@ -1,0 +1,27 @@
+{
+  "expected_value": {
+    "total_pipeline": 2183000.00,
+    "weighted_forecast": 1184250.00,
+    "by_stage": {
+      "Technical Validation": { "count": 2, "amount": 300000.00, "weighted": 120000.00 },
+      "Negotiation": { "count": 1, "amount": 420000.00, "weighted": 357000.00 },
+      "Discovery": { "count": 1, "amount": 75000.00, "weighted": 7500.00 },
+      "Business Validation": { "count": 2, "amount": 1210000.00, "weighted": 665500.00 },
+      "Procurement": { "count": 1, "amount": 28000.00, "weighted": 21000.00 },
+      "Verbal": { "count": 1, "amount": 150000.00, "weighted": 135000.00 }
+    }
+  },
+  "categorized": {
+    "totals": {
+      "commit": 598000.00,
+      "best_case": 1210000.00,
+      "pipeline": 300000.00,
+      "omitted": 75000.00
+    },
+    "summary": {
+      "commit_low": 598000.00,
+      "commit_high": 1808000.00,
+      "pipeline_coverage": 3.65
+    }
+  }
+}

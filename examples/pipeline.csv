@@ -1,0 +1,9 @@
+id,name,amount,stage,close_date,probability,segment,activity_summary,last_activity_days_ago
+006A1,Acme Corp - SBOM Platform,120000,Technical Validation,2026-06-30,0.4,Mid-Market,Security team completed POC. Procurement engaged. Legal review of MSA started.,3
+006A2,Globex - Enterprise License,420000,Negotiation,2026-06-15,0.85,Enterprise,Verbal commit from VP Eng. Final pricing approved. MSA out for signature.,1
+006A3,Initech - Self-Managed,75000,Discovery,2026-08-30,0.1,Mid-Market,One intro call. Champion has not responded in 14 days.,14
+006A4,Soylent - Multi-org,260000,Business Validation,2026-07-15,0.55,Enterprise,Business case approved by CISO. Awaiting CFO sign-off. Competitor (Snyk) also under review.,5
+006A5,Hooli - Federal,180000,Technical Validation,2026-09-30,0.35,Enterprise,FedRAMP question raised — slowed POC. Working with security on SBOM/VEX requirements.,8
+006A6,Pied Piper - Startup,28000,Procurement,2026-06-01,0.75,SMB,Self-serve trial converted. PO inbound this week.,2
+006A7,Vandelay - Renewal+Expand,150000,Verbal,2026-06-30,0.9,Enterprise,Renewal verbal. Expansion to 3 new BUs being scoped by CSM.,1
+006A8,Massive Dynamic - Strategic,950000,Business Validation,2026-09-15,0.6,Enterprise,CISO sponsor confirmed. Three-way bake-off with Black Duck and Sonatype. We lead on policy engine.,4
