@@ -1,16 +1,17 @@
-# fossa-gtm-engineering
+# gtm-engineering
 
-> A reference GTM engineering toolkit — built around the kind of revenue-side automation a modern open source compliance & SBOM platform actually needs.
+> A reference GTM engineering toolkit — nine plug-and-play automations covering the revenue-side workflows a modern B2B SaaS revenue org actually needs to ship.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
 [![CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](.github/workflows/ci.yml)
 [![FOSSA scan](https://img.shields.io/badge/FOSSA-license%20%2B%20vuln%20clean-blue.svg)](.fossa.yml)
 [![CycloneDX](https://img.shields.io/badge/SBOM-CycloneDX%201.5-orange.svg)](sbom.cyclonedx.json)
+[![n8n](https://img.shields.io/badge/n8n-workflows-EA4B71.svg)](n8n/)
 
-This repo is the working code behind a portfolio of GTM automations I'd build inside a revenue org at a Series-B+ SaaS company — specifically one selling into Security, Legal, and Engineering buyers around open source license compliance, SBOMs, and software supply chain.
+Each automation maps to one revenue-org responsibility — event lead capture, ABM, knowledge discovery, forecasting, QBR generation, competitive briefs, AI sales decks, interactive lead magnets, closed-lost revival — and ships as a self-contained folder under [`automations/`](automations/) you can run on its own.
 
-It maps 1:1 to the responsibilities of a GTM Engineering role: event-to-CRM lead capture, ABM personalization, a searchable Sales/CS knowledge base, AI-assisted revenue forecasting, QBR + competitive battlecard generation, role-aware sales decks, interactive lead magnets, and closed-lost re-engagement.
+Underneath: a typed Python library (`gtm_engine`) with idempotent CRM clients for **HubSpot, Salesforce, Marketo, and Pardot**; an LLM provider abstraction across **OpenAI, Perplexity, and Gemini**; a battery of analytical **SQL queries** against a typical revenue warehouse; and **n8n workflows** that wire it all to webhooks, crons, Slack, and Drive.
 
 Built with deliberate restraint: dependencies are pinned and SBOM'd, every secret comes through one config layer, every external API has a retry policy and a dry-run mode. The kind of code that survives a security review and a Procurement questionnaire.
 
@@ -18,24 +19,34 @@ Built with deliberate restraint: dependencies are pinned and SBOM'd, every secre
 
 ## Table of contents
 
+- [The nine automations](#the-nine-automations)
 - [Why I built this](#why-i-built-this)
-- [What's in the box](#whats-in-the-box)
+- [Repo layout](#repo-layout)
+- [GTM stack coverage](#gtm-stack-coverage)
+- [n8n workflows](#n8n-workflows)
+- [SQL queries](#sql-queries)
 - [Quick start](#quick-start)
-- [The nine motions](#the-nine-motions)
-  - [1. Event lead capture](#1-event-lead-capture)
-  - [2. ABM personalization](#2-abm-personalization)
-  - [3. Sales/CS knowledge base](#3-salescs-knowledge-base)
-  - [4. AI-assisted revenue forecasting](#4-ai-assisted-revenue-forecasting)
-  - [5. Automated QBR decks](#5-automated-qbr-decks)
-  - [6. Competitive battlecards](#6-competitive-battlecards)
-  - [7. Role-aware sales presentations](#7-role-aware-sales-presentations)
-  - [8. Interactive lead magnets](#8-interactive-lead-magnets)
-  - [9. Closed-lost re-engagement](#9-closed-lost-re-engagement)
+- [Module deep-dive](#module-deep-dive)
 - [Architecture](#architecture)
 - [Configuration](#configuration)
 - [Testing](#testing)
-- [Roadmap](#roadmap)
 - [About](#about)
+
+## The nine automations
+
+Each folder under [`automations/`](automations/) is independently runnable. Drop into the folder, read its README, run its script.
+
+| # | Folder | What it does |
+|---|---|---|
+| 1 | [01-ai-tool-evaluator](automations/01-ai-tool-evaluator/) | Reproducible benchmark harness for AI tools across GTM jobs — cost, latency, rubric-graded quality |
+| 2 | [02-event-automation](automations/02-event-automation/) | Pre-event registrant sync → post-event lead routing → session-transcript → social/blog content |
+| 3 | [03-knowledge-discovery](automations/03-knowledge-discovery/) | HTTP + Slack `/ask` surfaces over a TF-IDF Sales/CS knowledge base with cited LLM answers |
+| 4 | [04-abm-orchestrator](automations/04-abm-orchestrator/) | Target list → personalized 1:1 packets → multi-channel CSV exports → closed-loop SQL attribution |
+| 5 | [05-forecasting-suite](automations/05-forecasting-suite/) | Weekly tracker + scikit-learn renewal risk model + Slack digest |
+| 6 | [06-interactive-lead-magnet](automations/06-interactive-lead-magnet/) | FastAPI web app: License Risk Quiz + SBOM Readiness Scorer + OSS Compliance Cost Calculator |
+| 7 | [07-reporting-automation](automations/07-reporting-automation/) | QBR generator + competitive battlecard + weekly business review from warehouse data |
+| 8 | [08-ai-sales-decks](automations/08-ai-sales-decks/) | Role × stage-aware `.pptx` generator via `python-pptx` |
+| 9 | [09-closed-lost-revival](automations/09-closed-lost-revival/) | Trigger monitor (champion change, funding, regulatory, CVE) drafting re-engagement that acknowledges the original lost reason |
 
 ---
 
@@ -47,38 +58,80 @@ A "GTM Engineer" doesn't fix that with a Zapier zap. It gets fixed with the same
 
 I built it around OSS compliance and SBOM-specific examples because that's the domain I find most interesting right now: the regulatory tailwinds (CRA, EO 14028, FDA premarket) make this an unusually clear bet over the next 36 months, and the buyer mix (Security + Legal + Engineering, all in the same room) makes the GTM problem genuinely hard.
 
-## What's in the box
+## Repo layout
 
 ```
-fossa-gtm-engineering/
-├── src/fossa_gtm/
-│   ├── crm/              HubSpot + Salesforce thin clients
-│   ├── events/           Pre/post-event lead capture → CRM + SDR digest
-│   ├── abm/              Account intel + per-account outreach packets
-│   ├── knowledge/        TF-IDF search + LLM-answered Sales/CS KB
-│   ├── forecasting/      Stage-weighted EV + LLM commit/upside scoring
-│   ├── qbr/              Markdown QBR generator from product + revenue data
-│   ├── competitive/      Battlecard generator with sourced research
-│   ├── presentations/    Role-aware sales deck outlines (persona × stage)
-│   ├── lead_magnets/     License risk quiz + SBOM readiness scorer
-│   ├── reengagement/     Closed-lost trigger monitor with drafted emails
-│   ├── config.py         One pydantic Settings object, one .env
-│   ├── llm.py            OpenAI / Perplexity / Gemini behind a single API
-│   └── cli.py            `fossa-gtm <subcommand>` entrypoint
-├── scripts/              Runnable demos for every module
-├── examples/             Sample inputs and trimmed sample outputs
-├── tests/                Pure-logic pytest (no network)
-├── .github/workflows/    CI + FOSSA license/vuln scan
-├── .fossa.yml            FOSSA project config
-├── sbom.cyclonedx.json   CycloneDX 1.5 SBOM for this repo
+gtm-engineering/
+├── automations/                         9 plug-and-play folders (see table above)
+├── src/gtm_engine/
+│   ├── crm/                             HubSpot + Salesforce + Marketo + Pardot
+│   ├── events/                          Event lead capture pipeline
+│   ├── abm/                             Account intel + outreach packet generation
+│   ├── knowledge/                       TF-IDF + LLM Sales/CS KB
+│   ├── forecasting/                     Stage-weighted EV + LLM scoring
+│   ├── qbr/                             Markdown QBR generator
+│   ├── competitive/                     Battlecard generator
+│   ├── presentations/                   Role-aware sales deck outlines
+│   ├── lead_magnets/                    License Risk Quiz + SBOM Readiness Scorer
+│   ├── reengagement/                    Closed-lost trigger monitor
+│   ├── config.py                        One pydantic Settings, one .env
+│   ├── llm.py                           OpenAI / Perplexity / Gemini behind one API
+│   └── cli.py                           `gtm-engine <subcommand>` entrypoint
+├── n8n/                                 Importable n8n workflow JSON exports
+├── sql/                                 Warehouse queries used by the automations
+├── scripts/                             Standalone library demo scripts
+├── examples/                            Sample inputs and outputs
+├── tests/                               Pure-logic pytest
+├── .github/workflows/                   CI + FOSSA license/vuln scan
+├── .fossa.yml                           FOSSA project config
+├── sbom.cyclonedx.json                  CycloneDX 1.5 SBOM
 └── pyproject.toml
 ```
+
+## GTM stack coverage
+
+| Layer | Tools wired |
+|---|---|
+| CRM (system of record) | Salesforce, HubSpot |
+| Marketing automation | Marketo, Pardot, HubSpot |
+| Enrichment | Apollo (jobs / contacts), Clearbit (companies) |
+| LLM providers | OpenAI, Perplexity, Gemini |
+| Notifications | Slack (webhook + slash command) |
+| Warehouse | Anything DB-API 2.0 (Postgres, Snowflake, BigQuery via SQLAlchemy); DuckDB for local |
+| Orchestration | n8n (workflows in [`n8n/`](n8n/)) |
+| Slides | `python-pptx` |
+| ML | scikit-learn (renewal risk model) |
+
+## n8n workflows
+
+Importable JSON workflow exports in [`n8n/`](n8n/) — open n8n, hit *Import from File*, and the nodes appear pre-wired. Each ends in an Execute Command node that hands off to a Python automation in this repo. **n8n is the glue; Python does the work.**
+
+| Workflow | Trigger | Wraps |
+|---|---|---|
+| `post-event-lead-routing.json` | Drive folder change | `02-event-automation/post_event.py` |
+| `abm-trigger-orchestration.json` | Weekly cron + GitHub org events | `04-abm-orchestrator/orchestrator.py` |
+| `closed-lost-monitor.json` | Webhook (LinkedIn change feed) | `09-closed-lost-revival/monitor.py` |
+| `champion-job-change.json` | Webhook + Apollo enrich → Salesforce task | `09-closed-lost-revival/monitor.py` |
+| `weekly-forecast-digest.json` | Sundays 9pm ET | `05-forecasting-suite/*` |
+
+## SQL queries
+
+The JD called out "basic SQL/data querying" — [`sql/`](sql/) ships six queries against a typical revenue warehouse schema. Each carries a `-- USED BY:` line at the top pointing to the automation that runs it.
+
+| Query | Purpose |
+|---|---|
+| `account_health.sql` | Composite 0-100 score (adoption + support + commercial) |
+| `conversion_funnel.sql` | Stage-to-stage conversion rates by segment from `opportunity_history` |
+| `pipeline_velocity.sql` | Days-in-stage + 1.5× median slip detection |
+| `renewal_risk_features.sql` | Feature set that feeds the scikit-learn renewal model |
+| `abm_attribution.sql` | U-shaped multi-touch attribution for ABM campaigns |
+| `event_lead_attribution.sql` | Event-sourced leads → opportunity outcome |
 
 ## Quick start
 
 ```bash
-git clone https://github.com/elikem2021/fossa-gtm-engineering.git
-cd fossa-gtm-engineering
+git clone https://github.com/elikem2021/gtm-engineering.git
+cd gtm-engineering
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
@@ -114,11 +167,13 @@ Sample outputs from real runs are checked into [`examples/`](examples/) — star
 
 ---
 
-## The nine motions
+## Module deep-dive
+
+Detail on the library code under `src/gtm_engine/` that the automations call into.
 
 ### 1. Event lead capture
 
-[`src/fossa_gtm/events/lead_capture.py`](src/fossa_gtm/events/lead_capture.py)
+[`src/gtm_engine/events/lead_capture.py`](src/gtm_engine/events/lead_capture.py)
 
 CSV in (Luma, Hopin, Goldcast, Google Form), HubSpot contacts + SDR digest out. Each registrant is scored on a tunable ICP rubric for an OSS compliance buyer (titles like AppSec, OSPO, DevSecOps, Supply Chain Security — weighted by seniority), deduped on email keeping the most complete record, and bucketed into hot / warm / nurture lanes. Hot leads get an LLM-drafted personalized first-touch that references the actual event. The digest is markdown — paste it into Slack or Notion as-is.
 
@@ -126,7 +181,7 @@ CSV in (Luma, Hopin, Goldcast, Google Form), HubSpot contacts + SDR digest out. 
 
 ### 2. ABM personalization
 
-[`src/fossa_gtm/abm/account_intel.py`](src/fossa_gtm/abm/account_intel.py)
+[`src/gtm_engine/abm/account_intel.py`](src/gtm_engine/abm/account_intel.py)
 
 Given a target account list, this module pulls public signals — GitHub org footprint (repo count, language mix, license mix), hiring signals around AppSec/OSPO/Supply Chain Security roles — into an account dossier. The dossier feeds an LLM packet generator that emits a personalized email, LinkedIn DM, and display ad copy per account.
 
@@ -134,7 +189,7 @@ The personalization angle is deliberately narrow: for an OSS compliance buyer, p
 
 ### 3. Sales/CS knowledge base
 
-[`src/fossa_gtm/knowledge/searchable_kb.py`](src/fossa_gtm/knowledge/searchable_kb.py)
+[`src/gtm_engine/knowledge/searchable_kb.py`](src/gtm_engine/knowledge/searchable_kb.py)
 
 Sales reps ask the same 30 questions every week. This is a TF-IDF retrieval engine over a folder of markdown (battlecards, FAQs, RFP responses, call transcripts) with LLM-synthesized answers and inline source citations. No vector DB — under ~5K chunks, TF-IDF with proper IDF weighting outperforms naive embedding retrieval and ships in a single `pip install`.
 
@@ -144,7 +199,7 @@ python scripts/ask_kb.py --kb docs/knowledge --q "How do we handle Cargo depende
 
 ### 4. AI-assisted revenue forecasting
 
-[`src/fossa_gtm/forecasting/pipeline_forecast.py`](src/fossa_gtm/forecasting/pipeline_forecast.py)
+[`src/gtm_engine/forecasting/pipeline_forecast.py`](src/gtm_engine/forecasting/pipeline_forecast.py)
 
 Two layers. The first is a stage-weighted expected value using historical conversion rates by stage — the floor your CRO will defend in a board meeting. The second is an LLM pass over each open opp that returns a commit / best-case / pipeline / omitted category against a fixed rubric, with rationale text and proposed next steps. The AE reviews and owns the final call — the model removes the 6 hours of stage-by-stage spelunking, not the judgment.
 
@@ -154,13 +209,13 @@ python scripts/forecast_pipeline.py --csv examples/pipeline.csv --llm --out outp
 
 ### 5. Automated QBR decks
 
-[`src/fossa_gtm/qbr/deck_generator.py`](src/fossa_gtm/qbr/deck_generator.py)
+[`src/gtm_engine/qbr/deck_generator.py`](src/gtm_engine/qbr/deck_generator.py)
 
 Inputs: account 360 from Salesforce, product usage from the data warehouse, support summary, expansion signals. Output: a structured markdown deck (one H2 per slide) ready to paste into Gamma/Pitch or render to PPTX. Each slide narrative is LLM-written from the actual data — the CSM tightens, doesn't write from scratch. See [`examples/output_qbr_northwind.md`](examples/output_qbr_northwind.md) for the shape.
 
 ### 6. Competitive battlecards
 
-[`src/fossa_gtm/competitive/battlecard.py`](src/fossa_gtm/competitive/battlecard.py)
+[`src/gtm_engine/competitive/battlecard.py`](src/gtm_engine/competitive/battlecard.py)
 
 A single-page battlecard for any named competitor (Black Duck, Snyk, Sonatype, Mend, …) combining:
 - **Win/loss CSV** — the internal source of truth, quoted with attribution
@@ -171,7 +226,7 @@ See [`examples/output_battlecard_blackduck.md`](examples/output_battlecard_black
 
 ### 7. Role-aware sales presentations
 
-[`src/fossa_gtm/presentations/sales_deck.py`](src/fossa_gtm/presentations/sales_deck.py)
+[`src/gtm_engine/presentations/sales_deck.py`](src/gtm_engine/presentations/sales_deck.py)
 
 The same product story told four different ways depending on who's in the room: Security (CVE response time, SBOM accuracy), Legal (license policy enforcement, attribution, M&A due diligence), Engineering (developer workflow friction, false positive rate), Procurement (TCO, deployment options, ROI math), Executive (regulatory tailwinds, board-level risk reduction).
 
@@ -179,7 +234,7 @@ Takes a `DealContext` — persona × stage × account signals — and returns a 
 
 ### 8. Interactive lead magnets
 
-[`src/fossa_gtm/lead_magnets/interactive.py`](src/fossa_gtm/lead_magnets/interactive.py)
+[`src/gtm_engine/lead_magnets/interactive.py`](src/gtm_engine/lead_magnets/interactive.py)
 
 Two examples shipped here, both designed to be embedded behind a LinkedIn ad CTA:
 
@@ -188,7 +243,7 @@ Two examples shipped here, both designed to be embedded behind a LinkedIn ad CTA
 
 ### 9. Closed-lost re-engagement
 
-[`src/fossa_gtm/reengagement/closed_lost.py`](src/fossa_gtm/reengagement/closed_lost.py)
+[`src/gtm_engine/reengagement/closed_lost.py`](src/gtm_engine/reengagement/closed_lost.py)
 
 The most under-monetized list in any CRM. People leave the champion job, vendors get acquired, regulations change, board mandates flip — but no one's watching. This monitor consumes trigger events (champion job change, funding round, regulatory mandate, security incident in their stack, competitor displacement signal) and drafts a re-engagement email that references the actual trigger and acknowledges the original lost reason. The pretend-the-prior-conversation-didn't-happen email is what burns this motion — this module specifically doesn't do that.
 
@@ -198,7 +253,7 @@ The most under-monetized list in any CRM. People leave the champion job, vendors
 
 ```
                    ┌───────────────────────────────────────┐
-                   │              fossa_gtm.cli            │
+                   │              gtm_engine.cli            │
                    └──────────────────┬────────────────────┘
                                       │
    ┌──────────────┬──────────────┬────┴────┬──────────────┬──────────────┐
@@ -210,14 +265,14 @@ lead_capture account_intel searchable_kb pipeline_fc   deck_gen    battlecard
                          │
                          ▼
         ┌───────────────────────────────────┐
-        │       fossa_gtm.llm  (provider     │
+        │       gtm_engine.llm  (provider     │
         │   abstraction: OpenAI / Perplexity │
         │   / Gemini, retries, JSON parsing) │
         └───────────────────────────────────┘
                          │
                          ▼
         ┌───────────────────────────────────┐
-        │   fossa_gtm.config  (one pydantic │
+        │   gtm_engine.config  (one pydantic │
         │   Settings, .env, .require())     │
         └───────────────────────────────────┘
                          │
