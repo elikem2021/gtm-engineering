@@ -130,7 +130,7 @@ The JD called out "basic SQL/data querying" — [`sql/`](sql/) ships six queries
 ## Quick start
 
 ```bash
-git clone https://github.com/elikem2021/gtm-engineering.git
+git clone https://github.com/avalux-io/gtm-engineering.git
 cd gtm-engineering
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
@@ -327,14 +327,14 @@ The current modules are the highest-leverage motions. Next on the list, in order
 
 ## About
 
-Built by **Elikem Agbodovie** ([@elikem2021](https://github.com/elikem2021)).
+Built by **Elikem Agbodovie** ([@elikem2021](https://github.com/avalux-io)).
 
 I'm a B2B SaaS Business Development Manager based in Mississauga, Ontario, currently selling regulatory & compliance software (SGS DigiComply, FOODAKAI) into Quality, Food Safety, and Supply Chain leaders. On the side I run [Avalux](https://avalux.io), a B2B AI agency where I build voice/chat agents and revenue automation for HVAC, legal, healthcare, real-estate, and SaaS clients.
 
 This repo is a working portfolio of what I'd build as a GTM Engineer at an open source compliance / SBOM platform. Happy to walk through any module on a call.
 
 - Email: elikemagbodovie@gmail.com
-- GitHub: [@elikem2021](https://github.com/elikem2021)
+- GitHub: [@elikem2021](https://github.com/avalux-io)
 
 ## License
 
