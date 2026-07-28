@@ -185,11 +185,16 @@ class EventLeadCapture:
 
     def report(self, buckets: dict[str, list[Registrant]]) -> None:
         t = Table(title=f"Event lead capture — {self.event_name}")
-        t.add_column("Bucket"); t.add_column("Count", justify="right")
+        t.add_column("Bucket")
+        t.add_column("Count", justify="right")
         for k, v in buckets.items():
             t.add_row(k, str(len(v)))
         console.print(t)
 
 
-def _completeness(r: Registrant) -> int:
-    return sum(1 for v in (r.first_name, r.last_name, r.company, r.title) if v)
+def _completeness(r: Registrant) -> tuple[int, int]:
+    """Most-complete-record wins the dedupe: field count first, then total text
+    length as a tiebreak, so a richer duplicate (e.g. a fuller job title) wins
+    even when both rows already have every field filled in."""
+    fields = (r.first_name, r.last_name, r.company, r.title)
+    return (sum(1 for v in fields if v), sum(len(v) for v in fields))

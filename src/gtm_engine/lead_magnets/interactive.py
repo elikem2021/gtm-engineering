@@ -16,7 +16,7 @@ scoring engine, callable from a serverless function.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import ClassVar, Literal
 
 from gtm_engine.llm import generate
 
@@ -40,7 +40,7 @@ class QuizResult:
 class LicenseRiskQuiz:
     """Six questions, weighted scoring, LLM-written remediation plan."""
 
-    QUESTIONS = [
+    QUESTIONS: ClassVar[list[dict]] = [
         {"id": "tracks_oss", "q": "Do you track every open source dependency across all repos?", "weight": 20},
         {"id": "license_policy", "q": "Do you have a written OSS license policy enforced at CI?", "weight": 20},
         {"id": "sbom_today", "q": "Do you generate SBOMs for every production artifact?", "weight": 15},
@@ -65,10 +65,14 @@ class LicenseRiskQuiz:
         return QuizResult(score=scored, grade=grade, action_plan=plan, captured=lead or {})
 
     def _grade(self, score: int) -> Grade:
-        if score >= 90: return "A"
-        if score >= 75: return "B"
-        if score >= 55: return "C"
-        if score >= 35: return "D"
+        if score >= 90:
+            return "A"
+        if score >= 75:
+            return "B"
+        if score >= 55:
+            return "C"
+        if score >= 35:
+            return "D"
         return "F"
 
     def _action_plan(self, score: int, grade: Grade, answers: dict, lead: dict) -> str:

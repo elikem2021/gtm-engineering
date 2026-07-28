@@ -13,4 +13,4 @@ __author__ = "Elikem Agbodovie"
 
 from gtm_engine.config import Settings, get_settings
 
-__all__ = ["Settings", "get_settings", "__version__"]
+__all__ = ["Settings", "__version__", "get_settings"]

@@ -7,7 +7,7 @@ from gtm_engine.lead_magnets.interactive import LicenseRiskQuiz, QuizAnswer, SBO
 
 def test_perfect_score_is_A():
     quiz = LicenseRiskQuiz()
-    answers = [QuizAnswer(q["id"], True) for q in quiz.QUESTIONS]
+    [QuizAnswer(q["id"], True) for q in quiz.QUESTIONS]
     # Skip the LLM call in the score path — we only test the grader here.
     grade = quiz._grade(sum(q["weight"] for q in quiz.QUESTIONS))
     assert grade == "A"
